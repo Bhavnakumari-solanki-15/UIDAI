@@ -1,0 +1,560 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SewaSathi - Enhanced Government Design System */
+/* All colors in HSL format */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Core Government Colors */
+    --background: 220 20% 97%;
+    --foreground: 222 47% 11%;
+
+    /* Cards & Surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Primary - Deep Navy Blue (Government Trust) */
+    --primary: 217 71% 22%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Light Blue */
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 217 71% 22%;
+
+    /* Muted */
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Accent - Saffron Orange (UIDAI Brand) */
+    --accent: 24 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Saffron - Indian Flag */
+    --saffron: 24 100% 50%;
+    --saffron-foreground: 0 0% 100%;
+
+    /* Green - Success/Indian Flag */
+    --success: 142 71% 35%;
+    --success-foreground: 0 0% 100%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & Inputs */
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 71% 22%;
+
+    --radius: 0.75rem;
+
+    /* Government UI Specific */
+    --gov-header: 217 71% 18%;
+    --gov-nav: 217 71% 22%;
+    --gov-stripe-saffron: 24 100% 50%;
+    --gov-stripe-white: 0 0% 100%;
+    --gov-stripe-green: 142 71% 35%;
+
+    /* Enhanced Gradient Colors */
+    --gradient-start: 217 71% 22%;
+    --gradient-end: 217 71% 35%;
+    --glow-primary: 217 71% 50%;
+    --glow-accent: 24 100% 60%;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5% 26%;
+    --sidebar-primary: 217 71% 22%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 24 100% 50%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217 71% 45%;
+
+    /* Chart Colors */
+    --chart-1: 217 71% 22%;
+    --chart-2: 24 100% 50%;
+    --chart-3: 142 71% 35%;
+    --chart-4: 199 89% 48%;
+    --chart-5: 280 65% 60%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 217 71% 22%;
+
+    --secondary: 217 33% 15%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 24 100% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --saffron: 24 100% 55%;
+    --saffron-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 212 27% 84%;
+
+    --sidebar-background: 222 47% 8%;
+    --sidebar-foreground: 210 40% 95%;
+    --sidebar-primary: 24 100% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-ring: 217 71% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-feature-settings: 'kern' 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Typography Scale - Government Grade */
+  h1 {
+    @apply text-3xl font-semibold tracking-tight text-[#0F172A] leading-tight;
+  }
+
+  h2 {
+    @apply text-lg font-semibold text-[#0F172A];
+  }
+
+  h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Government Header Stripe - Animated */
+  .gov-stripe {
+    @apply h-1.5 w-full relative overflow-hidden;
+    background: linear-gradient(
+      to right,
+      hsl(var(--gov-stripe-saffron)) 0%,
+      hsl(var(--gov-stripe-saffron)) 33.33%,
+      hsl(var(--gov-stripe-white)) 33.33%,
+      hsl(var(--gov-stripe-white)) 66.66%,
+      hsl(var(--gov-stripe-green)) 66.66%,
+      hsl(var(--gov-stripe-green)) 100%
+    );
+  }
+
+  .gov-stripe::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
+    animation: stripe-shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes stripe-shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  /* Glass Card */
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-xl border border-white/50 rounded-2xl shadow-lg;
+  }
+
+  /* Government Card - Enhanced */
+  .gov-card {
+    @apply bg-card border border-border rounded-2xl shadow-sm transition-all duration-300;
+  }
+
+  .gov-card:hover {
+    @apply shadow-xl border-accent/20;
+    transform: translateY(-2px);
+  }
+
+  /* Stat Card with Glow */
+  .stat-card {
+    @apply bg-card border border-border rounded-2xl p-6 text-center relative overflow-hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    @apply absolute -top-1/2 -right-1/2 w-full h-full opacity-10;
+    background: radial-gradient(circle, hsl(var(--accent)) 0%, transparent 70%);
+  }
+
+  /* Feature Card with Icon */
+  .feature-card {
+    @apply gov-card p-6 flex flex-col items-start gap-4 group;
+  }
+
+  .feature-card:hover .feature-icon {
+    @apply scale-110;
+    box-shadow: 0 0 30px hsl(var(--accent) / 0.3);
+  }
+
+  /* Icon with Glow Effect */
+  .icon-glow {
+    @apply relative;
+  }
+
+  .icon-glow::after {
+    content: '';
+    @apply absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300;
+    background: radial-gradient(circle, hsl(var(--accent) / 0.4) 0%, transparent 70%);
+  }
+
+  .icon-glow:hover::after {
+    @apply opacity-100;
+  }
+
+  /* Government Button Primary */
+  .gov-btn-primary {
+    @apply bg-primary text-primary-foreground px-6 py-3 rounded-xl font-medium 
+           transition-all duration-300 inline-flex items-center gap-2 relative overflow-hidden;
+  }
+
+  .gov-btn-primary::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(var(--primary)) 100%);
+  }
+
+  .gov-btn-primary:hover::before {
+    @apply opacity-100;
+  }
+
+  .gov-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px hsl(var(--primary) / 0.3);
+  }
+
+  /* Government Button Accent (Saffron) */
+  .gov-btn-accent {
+    @apply bg-accent text-accent-foreground px-6 py-3 rounded-xl font-medium 
+           transition-all duration-300 inline-flex items-center gap-2;
+  }
+
+  .gov-btn-accent:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px hsl(var(--accent) / 0.4);
+  }
+
+  /* Trust Badge - Enhanced */
+  .trust-badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium
+           bg-white/90 backdrop-blur-sm text-foreground border border-border/50 shadow-sm
+           transition-all duration-300;
+  }
+
+  .trust-badge:hover {
+    @apply bg-white shadow-md border-accent/30;
+    transform: translateY(-1px);
+  }
+
+  /* Scheme Card - Enhanced */
+  .scheme-card {
+    @apply gov-card p-6 border-l-4 border-l-accent relative overflow-hidden;
+  }
+
+  .scheme-card::before {
+    content: '';
+    @apply absolute top-0 right-0 w-32 h-32 opacity-5;
+    background: radial-gradient(circle, hsl(var(--accent)) 0%, transparent 70%);
+  }
+
+  /* Dashboard Stat with Animation */
+  .dashboard-stat {
+    @apply bg-card rounded-2xl p-6 border border-border relative overflow-hidden group;
+  }
+
+  .dashboard-stat::after {
+    content: '';
+    @apply absolute bottom-0 left-0 h-1 w-0 bg-accent transition-all duration-500;
+  }
+
+  .dashboard-stat:hover::after {
+    @apply w-full;
+  }
+
+  /* Section with Gradient Background */
+  .section-gradient {
+    @apply relative;
+    background: linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--secondary)) 100%);
+  }
+
+  /* Floating Animation Container */
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  /* Icon Container - Enhanced */
+  .icon-container {
+    @apply w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300;
+  }
+
+  .icon-container-primary {
+    @apply icon-container bg-primary/10 text-primary;
+  }
+
+  .icon-container-accent {
+    @apply icon-container bg-accent/10 text-accent;
+  }
+
+  .icon-container-success {
+    @apply icon-container bg-success/10 text-success;
+  }
+
+  /* Number Counter Effect */
+  .counter-value {
+    @apply font-display font-bold;
+    background: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(var(--primary)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Hero Pattern Overlay */
+  .hero-pattern {
+    @apply absolute inset-0 opacity-[0.03];
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Animated Border */
+  .animated-border {
+    @apply relative;
+  }
+
+  .animated-border::before {
+    content: '';
+    @apply absolute -inset-0.5 rounded-2xl opacity-0 transition-opacity duration-300;
+    background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--primary)), hsl(var(--success)));
+    background-size: 200% 200%;
+    animation: gradient-rotate 3s ease infinite;
+    z-index: -1;
+  }
+
+  .animated-border:hover::before {
+    @apply opacity-100;
+  }
+
+  @keyframes gradient-rotate {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Spotlight Effect */
+  .spotlight {
+    @apply relative overflow-hidden;
+  }
+
+  .spotlight::before {
+    content: '';
+    @apply absolute w-[200%] h-[200%] top-[-50%] left-[-50%] opacity-0 transition-opacity duration-500;
+    background: radial-gradient(circle at center, hsl(var(--accent) / 0.1) 0%, transparent 50%);
+    animation: spotlight-move 8s ease-in-out infinite;
+  }
+
+  .spotlight:hover::before {
+    @apply opacity-100;
+  }
+
+  @keyframes spotlight-move {
+    0%, 100% { transform: translate(0%, 0%); }
+    25% { transform: translate(10%, 10%); }
+    50% { transform: translate(0%, 20%); }
+    75% { transform: translate(-10%, 10%); }
+  }
+
+  /* Pulse Ring */
+  .pulse-ring {
+    @apply relative;
+  }
+
+  .pulse-ring::after {
+    content: '';
+    @apply absolute inset-0 rounded-full;
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    border: 2px solid hsl(var(--accent));
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1.5);
+      opacity: 0;
+    }
+  }
+}
+
+@layer utilities {
+  /* Gradient Text - Enhanced */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(var(--primary)) 50%, hsl(var(--success)) 100%);
+    background-size: 200% auto;
+    animation: gradient-shift 5s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Gradient Background - Hero */
+  .gradient-hero {
+    background: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(220 20% 94%) 50%, hsl(var(--background)) 100%);
+  }
+
+  /* Container Width */
+  .container-gov {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Animation Classes */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+  }
+
+  .animate-bounce-in {
+    animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0; 
+      transform: translateY(30px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+
+  @keyframes scaleIn {
+    from { 
+      opacity: 0; 
+      transform: scale(0.9); 
+    }
+    to { 
+      opacity: 1; 
+      transform: scale(1); 
+    }
+  }
+
+  @keyframes bounceIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+    70% {
+      transform: scale(0.9);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Stagger delays */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+
+  /* Hover Utilities */
+  .hover-lift {
+    @apply transition-transform duration-300;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+  }
+
+  .hover-glow {
+    @apply transition-shadow duration-300;
+  }
+
+  .hover-glow:hover {
+    box-shadow: 0 0 40px hsl(var(--accent) / 0.2);
+  }
+
+  /* Text Shadow */
+  .text-shadow {
+    text-shadow: 0 2px 10px hsl(var(--foreground) / 0.1);
+  }
+
+  /* Shimmer Effect */
+  .shimmer {
+    @apply relative overflow-hidden;
+  }
+
+  .shimmer::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+}
